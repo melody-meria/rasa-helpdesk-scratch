@@ -1,0 +1,36 @@
+version: "3.1"
+
+intents:
+  - greet
+  - report_internet_issue
+
+responses:
+
+  utter_greet:
+    - text: "Hey! How can I help you today?"
+
+  utter_ask_email:
+    - text: "Please provide your email so I can create a ticket."
+
+  utter_ticket_created:
+    - text: "✅ Your ticket has been created."
+
+
+slots:
+
+  email:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_text
+
+
+forms:
+
+  ticket_form:
+    required_slots:
+      - email
+
+
+actions:
+  - action_create_ticket

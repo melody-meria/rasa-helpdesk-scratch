@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chatbot Test</title>
+</head>
+
+<body>
+
+<h2>Chatbot Test Page</h2>
+
+<!-- Chatbot will appear floating -->
+
+<script src="https://cdn.jsdelivr.net/npm/rasa-webchat/lib/index.js"></script>
+
+<script>
+window.onload = function () {
+  WebChat.default({
+    initPayload: "/greet",
+    socketUrl: "http://localhost:5005",
+    title: "Support Bot",
+    subtitle: "Online",
+    showMessageDate: true,
+    embedded: false
+  }, null);
+};
+</script>
+
+</body>
+</html>
